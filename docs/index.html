@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="How the Exploded View Chrome extension handles page content, copied CSS and PNG screenshots.">
+  <title>Privacy policy · Exploded View</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: light dark; --paper: #faf9f6; --ink: #1c1b19; --muted: #615d56; --line: #d7d3cb; --link: #9a330b; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #191918; --ink: #faf9f6; --muted: #c8c5bd; --line: #46433e; --link: #ffad89; }
+    }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1.0625rem/1.6 system-ui, sans-serif; }
+    main { max-width: 43rem; margin: auto; padding: 2rem clamp(1.25rem, 5vw, 3rem) 4rem; overflow-wrap: anywhere; }
+    header { display: flex; align-items: center; gap: .6rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+    header strong { letter-spacing: -.035em; }
+    h1, h2 { line-height: 1.15; letter-spacing: -.04em; text-wrap: balance; }
+    h1 { font-size: clamp(2.25rem, 7vw, 3.5rem); margin: 2.5rem 0 .5rem; }
+    h2 { font-size: 1.4rem; margin: 2rem 0 .65rem; }
+    p { margin: 0 0 .9rem; }
+    .meta, footer { color: var(--muted); font-size: .93rem; }
+    .intro { margin: 1.5rem 0 2.5rem; font-size: 1.2rem; line-height: 1.5; }
+    a { color: var(--link); text-underline-offset: .17em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    code, kbd { font: .92em ui-monospace, monospace; }
+    footer { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="9" fill="#1c1b19"/>
+        <path d="m6 22 11-5 11 5-11 5z" fill="#ff581b"/>
+        <path d="m6 17 11-5 11 5-11 5z" fill="#aaa8a3" stroke="#1c1b19"/>
+        <path d="m6 12 11-5 11 5-11 5z" fill="#fff" stroke="#1c1b19"/>
+      </svg>
+      <strong>Exploded View</strong>
+    </header>
+    <h1>Privacy policy</h1>
+    <p class="meta">Chrome extension 1.0.0 · Reviewed <time datetime="2026-12-23">December 23, 2026</time></p>
+    <p class="intro">Exploded View separates a web component into layers in your browser.
+      It keeps no inspection history, requires no account and sends no usage analytics.
+      You choose whether to copy CSS or save a screenshot.</p>
+
+    <h2>When you open the inspector</h2>
+    <p>Clicking the extension icon or using its shortcut gives it temporary access to the active tab
+      (<code>activeTab</code>). It uses <code>scripting</code> to run the inspector in that tab’s main document.
+      Local files require you to enable file access in Chrome.</p>
+    <p>The picker checks page controls, focus, positions and dimensions to highlight targets.
+      While open, it handles pointer movements, clicks, scrolling and key presses to operate the tools
+      and prevent unintended page actions. It checks display preferences such as reduced motion
+      and watches for page changes so it can close if the target disappears.</p>
+
+    <h2>What it reads</h2>
+    <p>To separate layers and measure spacing, the inspector reads the selected element, its contents
+      and surrounding layout. This can include text, generated content, attributes, computed styles,
+      resource URLs, icons, images, canvas pixels and still frames from video.
+      Expanding to a parent can bring more content into view, including personal details or private messages.</p>
+    <p>Ordinary form values, placeholders, checked states and selected options can appear.
+      The reconstruction skips password fields, certain masked text and fields it recognizes by
+      autocomplete hints for passwords, one-time codes, card numbers and card security codes.
+      <strong>Other sensitive information can still appear.</strong> Embedded frames are represented
+      by placeholders.</p>
+
+    <h2>What you can keep</h2>
+    <p><strong>Copy CSS.</strong> Selecting a property or choosing Copy CSS asks the browser to write the requested declarations
+      to your clipboard. These can include text or URLs with private parameters. The extension does not
+      read your clipboard.</p>
+    <p><strong>Save visible tab as PNG.</strong> Choosing this command or pressing <kbd>S</kbd> while inspecting
+      asks Chrome to capture the entire visible area of the tab. The extension uses tab and window IDs
+      to check which tab is active, passes the image between its own components and requests a download named
+      <code>exploded-view.png</code>. Surrounding content and visible pixels from embedded frames may
+      be included. Review the image before sharing it.</p>
+    <p>Inspection data is held in memory. Closing the inspector removes its overlay and stops its page
+      listeners. This does not erase downloads or clipboard contents. Delete saved files and clear
+      clipboard history separately. Your device or browser settings may keep or sync copies.</p>
+
+    <h2>Network requests and sharing</h2>
+    <p>The extension does not upload inspection results, copied CSS or screenshots to the developer
+      or any third-party service. It does not sell data, use it for advertising, read site cookies
+      or query your browsing history.</p>
+    <p>Recreating page styles can cause Chrome to request resources such as background images from
+      the site or its resource providers. Those hosts can receive the requested URL, your IP address
+      and any headers or cookies Chrome sends under its normal rules. The site’s own scripts can
+      continue running during inspection.</p>
+    <p>Exploded View will use information received from Google APIs in accordance with the
+      <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy, including its Limited Use requirements</a>.</p>
+
+    <footer>
+      <p>For general questions, use the <a href="https://github.com/handotdev/exploded-view/issues">project’s public issue tracker</a>.
+        Please leave out private page details, URLs and screenshots.</p>
+      <p>When you visit this policy on GitHub Pages, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub logs visitors’ IP addresses for security</a>.
+        This page uses no scripts or analytics.</p>
+    </footer>
+  </main>
+</body>
+</html>
